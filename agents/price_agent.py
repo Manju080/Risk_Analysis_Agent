@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 def get_live_prices(tickers: list[str]) -> dict:
     """
-    Returns {ticker: current_price} for a list of NSE tickers.  
+    Returns {ticker: current_price} for a list of NSE tickers.
     """
 
     settings = get_settings()
@@ -48,7 +48,7 @@ def get_portfolio_value(holdings: list[dict]) -> dict:
         loc_ticker = h["ticker"]
         qty = h["quantity"]
         avg_buy = h["avg_buy_price"]
-        
+
         pz = prices.get(loc_ticker)
         # Handle None or pandas/numpy NaNs correctly
         if pz is None or pd.isna(pz):
