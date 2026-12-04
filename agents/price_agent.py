@@ -28,8 +28,7 @@ def get_live_prices(tickers: list[str]) -> dict:
         except Exception as e:
             logger.warning(f"Could not fetch price for {ticker}:{e}")
             prices[ticker] = None
-    logger.info(f"Fetched live prices for {len(prices)} tickers at {
-                datetime.now().strftime('%H:%M IST')}")
+    logger.info(f"Fetched live prices for {len(prices)} tickers at {datetime.now().strftime('%H:%M IST')}")
     return prices
 
 

@@ -55,8 +55,7 @@ def retriver_news(ticker: str, top_k: int = 5) -> list[dict]:
             "url": match.metadata.get("url", ""),
         })
 
-    logger.info(f"Retrieved {len(chunks)} chunks for {
-                ticker} (top score: {chunks[0]['score'] if chunks else 'n/a'})")
+    logger.info(f"Retrieved {len(chunks)} chunks for {ticker} (top score: {chunks[0]['score'] if chunks else 'n/a'})")
     return chunks
 
 

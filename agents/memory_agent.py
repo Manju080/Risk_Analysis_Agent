@@ -13,7 +13,7 @@ DB_PATH = "sqlite:///portfolio_memory.db"
 def get_session_history(session_id: str) -> SQLChatMessageHistory:
     return SQLChatMessageHistory(
         session_id=session_id,
-        connection_string=DB_PATH,
+        connection=DB_PATH,
     )
 
 
