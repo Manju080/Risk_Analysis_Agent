@@ -52,8 +52,9 @@ def test_var_requires_min_30_points():
 
 def test_sharpe_flat_returns_is_zero(flat_returns):
     sharpe = calculate_sharpe(flat_returns, risk_free_rate=0.065)
-    assert abs(sharpe) < 0.1, f"Flat returns should give ~0 Sharpe, got {
+    assert abs(sharpe) < 0.1, (f"Flat returns should give ~0 Sharpe, got {
         sharpe}"
+    )
 
 
 def test_sharpe_positive_for_good_returns():
