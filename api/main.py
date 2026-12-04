@@ -12,7 +12,6 @@ if _root not in sys.path:
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from starlette.routing import Route
 from api.schemas import PortfolioRequest, RiskReport
 from agents.orchestrator import run_analysis
 import uuid
