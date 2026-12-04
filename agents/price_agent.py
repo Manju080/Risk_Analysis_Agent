@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 def get_live_prices(tickers: list[str]) -> dict:
     """
-    Returns {ticker: current_price} for a list of NSE tickers.    
+    Returns {ticker: current_price} for a list of NSE tickers.  
     """
 
     settings = get_settings()

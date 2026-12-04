@@ -2,7 +2,6 @@ import logging
 import json
 from datetime import datetime
 from langchain_core.prompts import PromptTemplate
-from langchain_core.output_parsers import JsonOutputParser
 from api.schemas import RiskReport, HoldingRisk, RiskLevel
 from agents.price_agent import get_portfolio_value
 from agents.risk_agent import analyze_ticker
@@ -10,7 +9,6 @@ from agents.news_agent import summarise_news
 from agents.memory_agent import add_interaction, get_recent_context
 from core.llm_factory import get_llm
 from langchain_core.output_parsers import StrOutputParser
-import json
 import re
 
 logger = logging.getLogger(__name__)
@@ -131,7 +129,9 @@ def run_analysis(request, session_id: str = "default") -> RiskReport:
         llm_out = {
             "risk_classifications": {},
             "alerts": ["LLM synthesis failed — showing rule-based risk only"],
-            "recommendation": "Analysis partially completed. Risk metrics above are accurate. LLM synthesis unavailable."
+            "recommendation": ("Analysis partially completed. Risk metrics above are accurate. "
+                               "LLM synthesis unavailable."
+                               )
         }
 
     # Step 6: Assemble report
