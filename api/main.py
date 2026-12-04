@@ -1,9 +1,3 @@
-import uuid
-from agents.orchestrator import run_analysis
-from api.schemas import PortfolioRequest, RiskReport
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, HTTPException
 import sys
 import os
 import logging
@@ -15,6 +9,12 @@ os.chdir(_root)
 if _root not in sys.path:
     sys.path.insert(0, _root)
 
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from api.schemas import PortfolioRequest, RiskReport
+from agents.orchestrator import run_analysis
+import uuid
 
 logging.basicConfig(
     level=logging.INFO,
@@ -39,22 +39,17 @@ app.add_middleware(
 )
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
-    return {
-        "message": "Portfolio Risk Advisor API",
-        "version": "1.0.0",
-        "docs": "/docs",
-        "health": "/health",
-    }
+    return {"message": "Portfolio Risk Advisor API", "version": "1.0.0"}
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
-    return {"status": "ok", "service": "portfolio-risk-advisor"}
+    return {"status": "ok"}
 
 
-@app.get("/ping")
+@app.api_route("/ping", methods=["GET", "HEAD"])
 def ping():
     return {"pong": True}
 
