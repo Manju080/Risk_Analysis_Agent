@@ -48,10 +48,6 @@ Orchestrator Agent (LangChain + Gemini 1.5 Flash)
 
 ## Setup
 
-### 1. Clone and install
-```bash
-git clone https://github.com/yourusername/portfolio-risk-advisor
-cd portfolio-risk-advisor
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -70,37 +66,36 @@ cp .env.example .env
 pytest tests/test_risk_agent.py -v
 ```
 
-### 5. Start services
+
+## Deployment: Google Cloud Run (manual)
+
+This repository contains the FastAPI backend. The Next.js frontend is maintained
+and deployed separately from the `risk-advisor-web` repository. Deployments are
+manual; GitHub Actions runs CI checks but does not deploy this service.
+
+### Prerequisites
+
+- Google Cloud project with billing enabled
+- Google Cloud CLI (`gcloud`) authenticated
+- Cloud Run, Cloud Build, Artifact Registry, and Secret Manager APIs enabled
+- Docker Artifact Registry repository created in the deployment region
+- Secret Manager secrets `google-api-key` and `pinecone-api-key`
+- Runtime service account with Secret Manager accessor permission on those secrets
+
+Never commit API keys, `.env` files, or service-account key files.
+
+### Build and push the backend image
+
+Run these commands from the repository root in Cloud Shell:
+
 ```bash
-# Terminal 1
-uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+PROJECT_ID="YOUR_PROJECT_ID"
+REGION="us-central1"
+REPOSITORY="YOUR_ARTIFACT_REGISTRY_REPOSITORY"
+IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/risk-advisor-api:v1"
 
-# Terminal 2
-streamlit run ui/app.py
-```
-
-Open `http://localhost:8501`
-
-## Deployment
-
-### FastAPI → Render
-1. Push to GitHub
-2. New Web Service on [render.com](https://render.com)
-3. Connect repo → Build: `pip install -r requirements.txt`
-4. Start: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
-5. Add env vars: `GOOGLE_API_KEY`, `PINECONE_API_KEY`, `NEWS_API_KEY`
-
-### Streamlit UI → Streamlit Cloud
-1. Go to [share.streamlit.io](https://share.streamlit.io)
-2. Connect GitHub repo → set main file: `ui/app.py`
-3. Add secret: `API_URL = "https://your-render-url.onrender.com"`
-
-## Resume Bullets
-
-> Built a multi-agent LLM system using LangChain and Gemini 1.5 Flash that orchestrates real-time NSE price feeds, RAG-based news retrieval via Pinecone, and quantitative risk calculations (VaR 95%, Sharpe ratio, Beta vs NIFTY 50) to generate plain-language portfolio health reports via FastAPI + Streamlit.
-
-> Designed model-agnostic LLM factory supporting Gemini, Claude Haiku, and Ollama with zero code changes; implemented conversation memory via SQLite-backed LangChain history and structured Pydantic output schemas to eliminate LLM hallucination of financial metrics.
-
-## Disclaimer
-
-Educational purposes only. Not financial advice. Consult a SEBI-registered advisor.
+gcloud builds submit \
+  --project="$PROJECT_ID" \
+  --region="$REGION" \
+  --tag="$IMAGE" \
+  .
